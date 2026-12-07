@@ -11,7 +11,6 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import io.github.sspanak.tt9.util.Logger;
-import io.github.sspanak.tt9.util.sys.SystemSettings;
 
 public class LanguageCollection {
 	private static LanguageCollection self;
@@ -59,7 +58,8 @@ public class LanguageCollection {
 	}
 
 	@NonNull public static Language getDefault() {
-		Language language = getByLocale(SystemSettings.getLocale());
+		// Xperia build: Brazilian Portuguese first, then English
+		Language language = getByLocale("pt_BR");
 		language = language == null ? getByLocale("en") : language;
 		return language == null ? new NullLanguage() : language;
 	}

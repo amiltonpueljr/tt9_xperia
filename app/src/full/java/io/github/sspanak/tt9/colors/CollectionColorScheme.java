@@ -12,6 +12,7 @@ public class CollectionColorScheme {
 
 	public static AbstractColorScheme[] getAll(@NonNull Context context) {
 		return new AbstractColorScheme[] {
+			new ColorSchemeXperiaDark(context),
 			new ColorSchemeSystem(context),
 			new ColorSchemeSystemDark(context),
 			new ColorSchemeSystemLight(context)
@@ -29,7 +30,7 @@ public class CollectionColorScheme {
 		}
 
 		Logger.w(LOG_TAG, "Color scheme with id: " + schemeId + " not found. Returning default scheme.");
-		return new ColorSchemeSystem(context);
+		return new ColorSchemeXperiaDark(context);
 	}
 
 
@@ -40,7 +41,7 @@ public class CollectionColorScheme {
 			intId = Integer.parseInt(schemeId);
 		} catch (NumberFormatException e) {
 			Logger.e(LOG_TAG, "Failed to parse color scheme id: " + schemeId + ". " + e);
-			intId = ColorSchemeSystem.ID;
+			intId = ColorSchemeXperiaDark.ID;
 		}
 		return get(context, intId);
 	}

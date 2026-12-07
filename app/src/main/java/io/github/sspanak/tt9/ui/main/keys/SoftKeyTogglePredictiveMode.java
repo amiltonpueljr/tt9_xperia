@@ -29,12 +29,13 @@ public class SoftKeyTogglePredictiveMode extends BaseSoftKeyCustomizable {
 			return "";
 		}
 
+		// Xperia style: show the active text input method
 		if (InputModeKind.isPredictive(tt9.getInputMode())) {
-			return tt9.getInputModeName();
+			return "T9";
 		} else if (tt9.isInputModeNumeric()) {
 			return "--";
 		} else {
-			return tt9.getInputModeName();
+			return "abc";
 		}
 	}
 

@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.languages.LanguageCollection;
 import io.github.sspanak.tt9.util.Logger;
 
@@ -37,7 +38,13 @@ class SettingsInput extends SettingsHacks {
 		}
 
 		if (list.isEmpty()) {
+			// Xperia build: enable all bundled languages (pt-BR and English) by default
 			list.add(LanguageCollection.getDefault().getId());
+			for (Language lang : LanguageCollection.getAll(false)) {
+				if (!list.contains(lang.getId())) {
+					list.add(lang.getId());
+				}
+			}
 		}
 
 		return list;

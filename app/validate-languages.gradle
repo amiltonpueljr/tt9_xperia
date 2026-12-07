@@ -5,7 +5,7 @@ ext.validateLanguageFiles = { definitionsDir, dictionariesDir, validationDir, ic
 	int errorCount = 0
 
 	def errorStream = fileTree(dir: definitionsDir).getFiles().parallelStream().map { definition ->
-		if (!definition.name.endsWith("yml")) {
+		if (!definition.name.endsWith("yml") || !isLanguageIncluded(definition)) {
 			return ""
 		}
 

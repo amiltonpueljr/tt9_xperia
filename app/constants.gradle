@@ -41,3 +41,8 @@ ext.CSV_DELIMITER = '	' // TAB
 ext.DICTIONARY_OUTPUT_EXTENSION = 'zip'
 ext.MAX_WORD_FREQUENCY = 9999
 ext.MAX_ERRORS = 50
+
+// Xperia build: only these language definitions (file names without .yml) go into the app.
+// The other definition files stay in the repository; add their names here to include them.
+ext.INCLUDED_LANGUAGES = ['BrazilianPortuguese', 'English']
+ext.isLanguageIncluded = { File definition -> INCLUDED_LANGUAGES.contains(definition.name.replaceFirst(/\.yml$/, '')) }

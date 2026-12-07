@@ -20,7 +20,7 @@
 		android:title="@string/pref_auto_capitals_after_newline" />
 
 	<SwitchPreferenceCompat
-		android:defaultValue="false"
+		android:defaultValue="true"
 		android:key="show_suggestions_abc"
 		android:summary="@string/pref_show_suggestions_abc_summary"
 		android:title="@string/pref_show_suggestions_abc" />

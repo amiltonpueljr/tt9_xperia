@@ -48,7 +48,7 @@ tasks.register('buildDictionaryDownloads') {
 
 tasks.register('copyDownloadsToAssets', Copy) {
 	from DICTIONARIES_DOWNLOAD_DIR
-	include '**/*.zip'
+	include 'en-*.zip', 'pt-BR-*.zip'
 	exclude '**/*ngrams.zip'
 	into DICTIONARIES_OUTPUT_DIR
 	dependsOn buildDictionaryDownloads
@@ -71,7 +71,7 @@ tasks.register('generateNgramsMeta') {
 
 tasks.register('copyNgramsToAssets', Copy) {
 	from NGRAMS_INPUT_DIR
-	include '**/*ngrams.zip'
+	include 'en-ngrams.zip', 'pt-BR-ngrams.zip'
 	into NGRAMS_OUTPUT_DIR
 	dependsOn generateNgramsMeta
 	mustRunAfter generateNgramsMeta

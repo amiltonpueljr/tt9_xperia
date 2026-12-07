@@ -52,7 +52,8 @@ public class SettingsUI extends SettingsTyping {
 
 		DEFAULT_LARGE_LAYOUT = LAYOUT_NUMPAD;
 
-		if (DeviceInfo.noKeyboard(context)) {
+		// Xperia build: always the on-screen numpad on touchscreen devices
+		if (DeviceInfo.noKeyboard(context) || !DeviceInfo.noTouchScreen(context)) {
 			DEFAULT_LAYOUT = DEFAULT_LARGE_LAYOUT;
 		} else if (DeviceInfo.noBackspaceKey() && !DeviceInfo.noTouchScreen(context)) {
 			DEFAULT_LAYOUT = LAYOUT_SMALL;

@@ -87,7 +87,7 @@ class SettingsHacks extends SettingsAddedWords {
 	}
 
 	public boolean getAllowComposingText() {
-		return prefs.getBoolean("pref_allow_composing_text", true);
+		return prefs.getBoolean("pref_allow_composing_text", false) /* Xperia build: off for compatibility */;
 	}
 
 	public boolean getAutoDisableComposing() {

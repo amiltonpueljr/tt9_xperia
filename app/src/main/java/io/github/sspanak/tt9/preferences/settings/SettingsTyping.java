@@ -101,7 +101,7 @@ class SettingsTyping extends SettingsMindReading {
 
 	public boolean getShowSuggestions() {
 		final int inputMode = getInputMode();
-		final boolean showInAbc = prefs.getBoolean("show_suggestions_abc", false);
+		final boolean showInAbc = prefs.getBoolean("show_suggestions_abc", true);
 
 		return inputMode != InputMode.MODE_ABC || showInAbc;
 	}

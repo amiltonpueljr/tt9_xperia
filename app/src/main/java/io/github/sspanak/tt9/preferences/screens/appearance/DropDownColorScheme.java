@@ -10,13 +10,13 @@ import androidx.preference.Preference;
 import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.colors.AbstractColorScheme;
 import io.github.sspanak.tt9.colors.CollectionColorScheme;
-import io.github.sspanak.tt9.colors.ColorSchemeSystem;
+import io.github.sspanak.tt9.colors.ColorSchemeXperiaDark;
 import io.github.sspanak.tt9.preferences.custom.EnhancedDropDownPreference;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
 
 public class DropDownColorScheme extends EnhancedDropDownPreference {
 	public static final String NAME = "pref_theme";
-	public static final String DEFAULT = String.valueOf(ColorSchemeSystem.ID);
+	public static final String DEFAULT = String.valueOf(ColorSchemeXperiaDark.ID);
 
 	@Nullable protected SettingsStore settings;
 
