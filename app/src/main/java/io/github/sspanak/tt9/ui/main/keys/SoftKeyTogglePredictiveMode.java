@@ -3,10 +3,14 @@ package io.github.sspanak.tt9.ui.main.keys;
 import android.content.Context;
 import android.util.AttributeSet;
 
+import io.github.sspanak.tt9.R;
 import io.github.sspanak.tt9.commands.CmdTogglePredictiveMode;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
 
-public class SoftKeyTogglePredictiveMode extends BaseSoftKeyCustomizable {
+/**
+ * Xperia style: a pencil icon. Full pencil = predictive (T9), crossed pencil = abc (multi-tap).
+ */
+public class SoftKeyTogglePredictiveMode extends BaseSoftKeyWithIcons {
 	private final CmdTogglePredictiveMode toggleMode = new CmdTogglePredictiveMode();
 
 	public SoftKeyTogglePredictiveMode(Context context) { super(context); }
@@ -24,28 +28,16 @@ public class SoftKeyTogglePredictiveMode extends BaseSoftKeyCustomizable {
 	}
 
 	@Override
-	protected String getTitle() {
-		if (tt9 == null) {
-			return "";
+	protected int getCentralIcon() {
+		if (tt9 != null && !tt9.isInputModeNumeric() && !InputModeKind.isPredictive(tt9.getInputMode())) {
+			return R.drawable.ic_xperia_pencil_off;
 		}
-
-		// Xperia style: show the active text input method
-		if (InputModeKind.isPredictive(tt9.getInputMode())) {
-			return "T9";
-		} else if (tt9.isInputModeNumeric()) {
-			return "--";
-		} else {
-			return "abc";
-		}
-	}
-
-	@Override
-	protected float getTitleScale() {
-		return super.getTitleScale() * (isBopomofo() && tt9.isInputModeABC() ? 0.63f : 0.9f);
+		return R.drawable.ic_xperia_pencil;
 	}
 
 	@Override
 	public void render() {
+		resetIconCache();
 		setEnabled(toggleMode.isAvailable(tt9));
 		super.render();
 	}
