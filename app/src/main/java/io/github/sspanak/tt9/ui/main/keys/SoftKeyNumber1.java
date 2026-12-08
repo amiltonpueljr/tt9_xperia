@@ -8,7 +8,7 @@ import io.github.sspanak.tt9.util.TextTools;
 
 public class SoftKeyNumber1 extends SoftKeyNumberSwipeable {
 	private static final String LARGE_LABEL_NUMERIC = "1";
-	private static final String LARGE_LABEL_TEXT = ",:-)";
+	private static final String LARGE_LABEL_TEXT = ".,-"; // Xperia style
 
 	public SoftKeyNumber1(Context context) { super(context); }
 	public SoftKeyNumber1(Context context, AttributeSet attrs) { super(context, attrs); }
