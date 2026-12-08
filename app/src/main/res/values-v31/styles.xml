@@ -54,7 +54,7 @@
 	</style>
 
 	<style name="TTheme.Numpad.Key.VersionStyle" parent="TTheme.Keyboard.Key.VersionStyle">
-		<item name="cornerRadius">8dp</item>
+		<item name="cornerRadius">4dp</item> <!-- Xperia style: less rounded keys -->
 	</style>
 
 	<!--*******************************************
