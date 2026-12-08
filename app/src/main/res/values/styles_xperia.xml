@@ -28,8 +28,8 @@
 		<item name="colorKeyOkRipple">#424242</item>
 		<item name="colorKeyOkText">#ffffff</item>
 
-		<item name="colorSuggestionSelectedBackground">#ffffff</item>
-		<item name="colorSuggestionSelectedText">#222222</item>
+		<item name="colorSuggestionSelectedBackground">#ff7f00</item>
+		<item name="colorSuggestionSelectedText">#ffffff</item>
 		<item name="colorSuggestionSeparator">#565656</item>
 	</style>
 </resources>
