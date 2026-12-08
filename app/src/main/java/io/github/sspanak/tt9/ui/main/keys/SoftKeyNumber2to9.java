@@ -62,11 +62,8 @@ public class SoftKeyNumber2to9 extends SoftKeyNumberSwipeable {
 			return super.getHoldText();
 		}
 
-		if (!isHoldEnabled() || getHoldCommand() != null) {
-			return null;
-		}
-
-		return getLocalizedNumber(getNumber());
+		// Xperia style: no small digit in the corner
+		return null;
 	}
 
 

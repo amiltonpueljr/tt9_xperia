@@ -16,4 +16,11 @@ public class SoftKeyXperiaSpace extends SoftKeyNumber0 {
 	protected boolean shouldHide() {
 		return false;
 	}
+
+	@Override
+	protected String getHoldText() {
+		// Xperia style: no small "0" in the corner of the space bar; keep "+" hints for phone fields
+		final String text = super.getHoldText();
+		return text != null && text.equals(getLocalizedNumber(getNumber())) ? null : text;
+	}
 }
